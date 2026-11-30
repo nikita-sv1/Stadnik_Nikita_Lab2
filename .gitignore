@@ -1,0 +1,6 @@
+/data/
+/.venv/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+/TASK.md.pdf
