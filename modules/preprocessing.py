@@ -113,7 +113,7 @@ def make_preprocessor(scale_numeric=False, ridge_imputation=False):
     return Pipeline(steps)
 
 
-def shape_rent_features(features, floor_flags=False, log_distances=False):
+def shape_rent_features(features, floor_flags=False, log_distances=False, relative_floor=False):
     """Преобразует признаки для Ridge с логарифмом цены."""
     shaped = features.copy()
     shaped["total_area"] = np.log(shaped["total_area"])
@@ -123,4 +123,8 @@ def shape_rent_features(features, floor_flags=False, log_distances=False):
     if log_distances:
         shaped["distance_to_center_km"] = np.log1p(shaped["distance_to_center_km"])
         shaped["metro_distance_m"] = np.log1p(shaped["metro_distance_m"] / 1000)
+    if relative_floor:
+        position = shaped["floor"] / shaped["floors_total"].clip(lower=1)
+        shaped["relative_floor"] = position
+        shaped["relative_floor_squared"] = position ** 2
     return shaped

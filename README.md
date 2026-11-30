@@ -16,7 +16,7 @@ uv run --locked jupyter lab
 1. `notebooks/01_preparation.ipynb` выделяет выборки, сохраняет сырой тест и выполняет EDA на train.
 2. `notebooks/02_preprocessing.ipynb` обучает предобработку на train, сохраняет её в `models/preprocessor.joblib` и записывает подготовленные train и validation в `data/processed/`.
 3. `notebooks/03_modeling.ipynb` подбирает параметры на train, сравнивает модели на validation и сохраняет предварительного победителя в `models/initial_pipeline.joblib`.
-4. `notebooks/04_model_improvement.ipynb` разбирает ошибки Ridge, проверяет преобразования признаков и поправку для дорогих прогнозов. Сохраняет выбранную модель в `models/best_pipeline.joblib`.
+4. `notebooks/04_model_improvement.ipynb` разбирает ошибки Ridge, сравнивает поправку по ремонту и нелинейные признаки. Сохраняет выбранную модель в `models/best_pipeline.joblib`.
 
 ## Финальная оценка
 
@@ -28,9 +28,9 @@ uv run --locked python inference.py --test_path data/interim/test.csv
 
 Скрипт записывает рядом с исходным файлом `test_predicts.csv` с колонкой `predict` и `test_metrics.txt` со строкой `R2=…|MAE=…|RMSE=…`.
 
-Выбрана Ridge на логарифме цены с логарифмом площади, индикаторами крайних этажей и поправкой для дорогих прогнозов по типу ремонта.
+Выбрана Ridge на логарифме цены с кривой расстояния до метро, относительным этажом и регуляризованными произведениями признаков. Параметры выбраны на хронологических фолдах train.
 
-На отложенном тесте из 2 442 объявлений получены R² **0,8808**, MAE **3 671,93 ₽** и RMSE **5 343,24 ₽**.
+Повторная оценка на том же отложенном тесте из 2 442 объявлений дала R² **0,8891**, MAE **3 489,27 ₽** и RMSE **5 152,45 ₽**.
 
 ## Файлы проекта
 
